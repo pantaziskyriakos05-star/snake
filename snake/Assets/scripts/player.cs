@@ -21,13 +21,14 @@ public class player : MonoBehaviour
         {
             horspeed = speed * hordir;
             verspeed = 0;
+            transform.eulerAngles += new Vector3(0, 0, 90*hordir);
         }
         else if(verdir!=0 && verspeed == 0)
         {
             verspeed = speed * verdir;
             horspeed = 0;
+            transform.eulerAngles += new Vector3(0, 0, 90*verdir);
         }
-        transform.position = transform.position + new Vector3(horspeed * Time.deltaTime, verspeed * Time.deltaTime, 0);
-        Debug.Log("dir = " + horspeed  + " ver = " + verspeed);
+        transform.position += new Vector3(horspeed * Time.deltaTime, verspeed * Time.deltaTime, 0);
     }
 }
