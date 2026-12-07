@@ -6,10 +6,11 @@ public class player : MonoBehaviour
     public float speed = 5;
     float verspeed = 0;
     float horspeed = 0;
+    private GameObject triangle;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        horspeed = speed;
+        verspeed = speed;
     }
 
     // Update is called once per frame
@@ -21,13 +22,27 @@ public class player : MonoBehaviour
         {
             horspeed = speed * hordir;
             verspeed = 0;
-            transform.eulerAngles += new Vector3(0, 0, 90*hordir);
+            if (hordir == 1)
+            {
+                transform.localEulerAngles = new Vector3(0, 0, -90);
+            }
+            else
+            {
+                transform.localEulerAngles = new Vector3 (0, 0, 90);
+            }
         }
         else if(verdir!=0 && verspeed == 0)
         {
             verspeed = speed * verdir;
             horspeed = 0;
-            transform.eulerAngles += new Vector3(0, 0, 90*verdir);
+            if(verdir == 1)
+            {
+                transform.localEulerAngles = new Vector3 (0, 0, 0);
+            }
+            else
+            {
+                transform.localEulerAngles = new Vector3 (0, 0, 180);
+            }
         }
         transform.position += new Vector3(horspeed * Time.deltaTime, verspeed * Time.deltaTime, 0);
     }
