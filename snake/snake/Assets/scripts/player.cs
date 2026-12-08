@@ -6,7 +6,7 @@ public class player : MonoBehaviour
     public float speed = 5;
     float verspeed = 0;
     float horspeed = 0;
-    private GameObject triangle;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -45,5 +45,9 @@ public class player : MonoBehaviour
             }
         }
         transform.position += new Vector3(horspeed * Time.deltaTime, verspeed * Time.deltaTime, 0);
+    }
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        Debug.Log("1");
     }
 }
